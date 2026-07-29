@@ -47,7 +47,7 @@ strategy: {}
 nodeSelector: {}
 
 # nodeName for the deployment
-nodeName: {}
+nodeName: ""
 
 # affinity for the deployment
 affinity: {}

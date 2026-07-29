@@ -31,16 +31,6 @@ Create chart name and version as used by the chart label.
 {{- end }}
 
 {{/*
-Ingress hosts
-*/}}
-{{- define "app.joinComma" -}}
-  {{ range $count, $e := . -}}
-    {{- if gt $count 0 }},{{ end -}}
-    {{ $e -}}
-  {{- end }}
-{{- end }}
-
-{{/*
 Common labels
 */}}
 {{- define "app.labels" -}}
@@ -49,8 +39,8 @@ helm.sh/chart: {{ include "app.chart" . }}
 {{- if .Values.labels }}
 {{ toYaml .Values.labels }}
 {{- end }}
-{{- if .Chart.AppVersion }}
-app.kubernetes.io/version: {{ .Chart.AppVersion | quote }}
+{{- with .Values.image.tag | default .Chart.AppVersion }}
+app.kubernetes.io/version: {{ . | quote }}
 {{- end }}
 app.kubernetes.io/managed-by: {{ .Release.Service }}
 {{- end }}
