@@ -82,7 +82,7 @@ spec:
           env: {{- toYaml . | nindent 12 }}
           {{- end }}
 
-          {{- if or .Values.config .Values.secrets }}
+          {{- if or .Values.config (or .Values.secrets .Values.secretName) }}
           envFrom:
           {{- if .Values.config }}
             - configMapRef:
@@ -91,6 +91,10 @@ spec:
           {{- if .Values.secrets }}
             - secretRef:
                 name: {{ include "app.fullname" . }}
+          {{- end }}
+          {{- with .Values.secretName }}
+            - secretRef:
+                name: {{ . }}
           {{- end }}
           {{- end }}
 
