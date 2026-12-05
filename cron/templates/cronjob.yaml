@@ -18,13 +18,10 @@ spec:
     metadata:
       labels: {{- include "app.labels" . | nindent 8 }}
 
-      {{- if or .Values.config .Values.secrets }}
+      {{- if .Values.config }}
       annotations:
       {{- with .Values.config }}
         checksum/config: {{ toYaml . | sha256sum | substr 0 32 | quote }}
-      {{- end }}
-      {{- with .Values.secrets }}
-        checksum/secrets: {{ toYaml . | sha256sum | substr 0 32 | quote }}
       {{- end }}
       {{- end }}
 
@@ -78,14 +75,10 @@ spec:
               env: {{- toYaml . | nindent 16 }}
               {{- end }}
 
-              {{- if or $.Values.config (or $.Values.secrets $.Values.secretName) }}
+              {{- if or $.Values.config $.Values.secretName }}
               envFrom:
               {{- if $.Values.config }}
                 - configMapRef:
-                    name: {{ include "app.fullname" $ }}
-              {{- end }}
-              {{- if $.Values.secrets }}
-                - secretRef:
                     name: {{ include "app.fullname" $ }}
               {{- end }}
               {{- with $.Values.secretName }}
